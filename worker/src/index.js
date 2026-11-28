@@ -88,14 +88,17 @@ async function verifyToken(token, secret) {
   } catch {
     return null;
   }
-  if (!payload || !payload.steamid || (payload.exp || 0) < Math.floor(Date.now() / 1000)) return null;
+  // steamid проверяет отдельно bearer(): у state-токена его нет и быть не должно.
+  if (!payload || (payload.exp || 0) < Math.floor(Date.now() / 1000)) return null;
   return payload;
 }
 
 async function bearer(request, env) {
   const header = request.headers.get('authorization') || '';
   if (!header.toLowerCase().startsWith('bearer ')) return null;
-  return verifyToken(header.slice(7).trim(), env.JWT_SECRET);
+  const claims = await verifyToken(header.slice(7).trim(), env.JWT_SECRET);
+  if (!claims || !claims.steamid) return null;
+  return claims;
 }
 
 /* ---------------------------------------------------------------- Steam */
