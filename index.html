@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COMPLETIONIST — трекер достижений Steam</title>
+  <meta name="description" content="COMPLETIONIST — настольный трекер 100% прохождения Steam: сложность достижений, очки, уровень, рулетка и лидерборд.">
+  <meta name="author" content="Demorix777">
+  <meta property="og:title" content="COMPLETIONIST — трекер достижений Steam">
+  <meta property="og:description" content="Сколько тебе осталось до 100% и насколько это душно. Бесплатно, Windows.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306070b'/%3E%3Cpath d='M10 20.5V13l6 4.2 6-4.2v7.5' stroke='%23f2f2f2' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="27" height="27" rx="8" stroke="#f2f2f2" stroke-width="1.3"/>
+        <path d="M10 20.5V13l6 4.2 6-4.2v7.5" stroke="#f2f2f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="23.8" r="1.3" fill="#f2f2f2"/>
+        <circle cx="22" cy="23.8" r="1.3" fill="#8f8f8f"/>
+      </svg>
+      <span>COMPLETIONIST</span>
+    </a>
+    <nav>
+      <a href="#about">О программе</a>
+      <a href="#features">Возможности</a>
+      <a href="#download">Скачать</a>
+      <a href="#board">Лидерборд</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="kicker">Windows · бесплатно · без рекламы</p>
+      <h1>Сколько тебе осталось<br>до <em>100%</em></h1>
+      <p class="lead">
+        COMPLETIONIST читает твою библиотеку Steam, раскладывает достижения по сложности
+        и показывает, что реально стоит добивать, а что — душно и бессмысленно.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="heroDownload" href="#download">Скачать установщик</a>
+        <a class="btn" href="#board">Смотреть лидерборд</a>
+      </div>
+      <p class="hero-meta" id="heroMeta">версия и размер подтянутся из релиза…</p>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>Что это</h2>
+      <p>
+        Локальное приложение на Windows: своя база, свой конфиг, никакой телеметрии.
+        Ключ Steam Web API ты создаёшь сам и он лежит только у тебя в <code>config.json</code>.
+        Программа забирает список игр, достижения, иконки и мировой процент редкости,
+        а потом считает по ним сложность.
+      </p>
+      <div class="cols">
+        <div>
+          <h3>Сложность, а не просто список</h3>
+          <p>Лёгкая — открыта у большинства. Хардкор — меньше 5% игроков. Ты сразу видишь, где упор.</p>
+        </div>
+        <div>
+          <h3>Очки и уровень</h3>
+          <p>За достижения начисляются очки по редкости, из них растёт уровень профиля и звания.</p>
+        </div>
+        <div>
+          <h3>Честный прогресс</h3>
+          <p>Всё считается из публичных данных Steam. Накрутить уровень в приложении нельзя — не из чего.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="panel">
+      <h2>Возможности</h2>
+      <div class="grid">
+        <article><span class="tag">01</span><h3>Библиотека</h3><p>Фильтры по сложности, проценту завершения, часам и редкости. Видно, что почти закрыто.</p></article>
+        <article><span class="tag">02</span><h3>Рулетка</h3><p>Не знаешь, во что играть? Крути рулетку по сложности и получай игру на вечер.</p></article>
+        <article><span class="tag">03</span><h3>ИИ-штурман</h3><p>Советы по конкретной ачивке со ссылками на источники. Работает с Groq, OpenRouter, Cerebras, SambaNova, Hugging Face или локальной моделью.</p></article>
+        <article><span class="tag">04</span><h3>Автообновления</h3><p>Программа сама проверяет новые версии и ставит их одной кнопкой. База и ключи не теряются.</p></article>
+        <article><span class="tag">05</span><h3>Лидерборд</h3><p>Мировой топ по Steam-проверенной статистике: уровень, игры, часы. Вход через Steam.</p></article>
+        <article><span class="tag">06</span><h3>Без сервера</h3><p>Всё локально. В интернет уходят только запросы к Steam и к провайдеру ИИ, если ты его включил.</p></article>
+      </div>
+    </section>
+
+    <section id="download" class="panel">
+      <h2>Скачать</h2>
+      <div class="download">
+        <div>
+          <p class="dl-version" id="dlVersion">проверяю последний релиз…</p>
+          <p class="dl-meta" id="dlMeta"></p>
+          <p class="dl-notes" id="dlNotes"></p>
+        </div>
+        <div class="dl-side">
+          <a class="btn btn-primary" id="dlButton" href="https://github.com/Demorix777/completionist-releases/releases/latest">Скачать</a>
+          <p class="hint">Установка в профиль пользователя, без прав администратора.<br>
+            Windows 10/11 · нужен WebView2 (в системе обычно уже есть)</p>
+        </div>
+      </div>
+      <details class="sha">
+        <summary>Контрольная сумма и все релизы</summary>
+        <p id="dlSha" class="mono">—</p>
+        <p><a href="https://github.com/Demorix777/completionist-releases/releases" target="_blank" rel="noopener">Все версии на GitHub</a></p>
+      </details>
+      <p class="steps">
+        <b>Как начать:</b> поставь программу → в Steam создай ключ на
+        <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener">steamcommunity.com/dev/apikey</a>
+        → вставь ключ и свой SteamID64 в настройках → «Обновить библиотеку».
+      </p>
+    </section>
+
+    <section id="profile" class="panel">
+      <h2>Профиль</h2>
+      <div class="profile">
+        <div id="profileCard" class="card empty">
+          <p>Войди через Steam, чтобы сайт подтянул твою статистику и поставил тебя в лидерборд.</p>
+        </div>
+        <div class="profile-side">
+          <a class="btn btn-steam" id="loginBtn" href="#">Войти через Steam</a>
+          <button class="btn hidden" id="logoutBtn" type="button">Выйти</button>
+          <p class="hint" id="loginHint">Вход нужен только чтобы подтвердить, что профиль твой. Пароль Steam не запрашивается и не видит никто.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="board" class="panel">
+      <h2>Лидерборд</h2>
+      <div class="board-controls">
+        <button class="chip active" data-sort="level">Уровень Steam</button>
+        <button class="chip" data-sort="games">Игр с ачивками</button>
+        <button class="chip" data-sort="hours">Часы</button>
+        <button class="chip" data-sort="xp">Очки COMPLETIONIST</button>
+      </div>
+      <div class="table-wrap">
+        <table id="boardTable">
+          <thead>
+            <tr><th>#</th><th>Игрок</th><th>Уровень</th><th>Игр</th><th>Часы</th><th>Очки</th></tr>
+          </thead>
+          <tbody id="boardBody">
+            <tr><td colspan="6" class="empty-row">загружаю…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" id="boardHint"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <span class="mono">COMPLETIONIST</span> · сделано <a href="https://steamcommunity.com/id/Demorix777" target="_blank" rel="noopener">Demorix777</a>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/Demorix777/completionist-releases" target="_blank" rel="noopener">Релизы</a>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+name = "completionist-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# После `npx wrangler d1 create completionist` вставь сюда выданный database_id.
+[[d1_databases]]
+binding = "DB"
+database_name = "completionist"
+database_id = "PASTE_DATABASE_ID_HERE"
+
+[vars]
+# С каких доменов разрешены запросы к API (origin, без пути).
+ALLOWED_ORIGINS = "https://demorix777.github.io,http://localhost:8080,http://127.0.0.1:8080"
